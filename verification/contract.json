@@ -1,0 +1,8 @@
+{
+  "scope": "路径感知目录模式匹配器，区分单段 * 与跨目录 ** 通配符，拒绝含 .. 越界遍历或空字节的不安全路径。",
+  "domain": "枚举单段 *、跨段 **、精确路径与含 .. 越界路径样本，验证路径安全拒收与段隔离匹配语义。",
+  "mutant": [
+    "if !core::safe_rel_path(candidate_path)",
+    "if candidate_path.len == 0"
+  ]
+}
