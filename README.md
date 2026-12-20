@@ -1,6 +1,6 @@
 # k-fs-globwalk
 
-K0117 · 目录模式枚举 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0117 · 目录模式枚举 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 路径感知目录模式匹配器，区分单段 * 与跨目录 ** 通配符，拒绝含 .. 越界遍历或空字节的不安全路径。
 
@@ -11,7 +11,7 @@ K0117 · 目录模式枚举 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import fs_globwalk;`：
 
 ```sh
-k add kense-labs/k-fs-globwalk --version "^0.1.0"
+k add kense-labs/k-fs-globwalk --version "^0.1.1"
 k lock
 k audit
 ```
