@@ -15,5 +15,10 @@ fn main() {
     // 03: ? does not match '/'
     assert(fs_globwalk::match_paths("a?b", "a/b", m) == 0 && !m);
     assert(fs_globwalk::match_paths("a?b", "axb", m) == 0 && m);
+
+    // 04: absolute path rejected & non-matching ** glob
+    assert(fs_globwalk::match_paths("**/*.k", "/etc/hosts", m) == 2 && !m);
+    assert(fs_globwalk::match_paths("src/**/*.rs", "src/sub/app.k", m) == 0 && !m);
+    assert(fs_globwalk::globwalk_diagnostic(0) == "ok");
     print("E2E OK");
 }
