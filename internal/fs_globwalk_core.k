@@ -1,4 +1,4 @@
-namespace core;
+namespace fs_globwalk_core;
 import std;
 
 fn safe_rel_path(path: const u8[:]) -> bool {
