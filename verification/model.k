@@ -40,4 +40,10 @@ fn main() {
         law(k, want_ok, rc == 0, ok);
         k += 1;
     }
+    var m1 = false;
+    var m2 = false;
+    let rc1 = fs_globwalk::match_include_exclude("src/**/*.k", "**/test_*.k", "src/sub/app.k", m1);
+    let rc2 = fs_globwalk::match_include_exclude("src/**/*.k", "**/test_*.k", "src/sub/test_a.k", m2);
+    let ok_ex = rc1 == 0 && m1 && rc2 == 0 && !m2 && fs_globwalk::path_depth("src/sub/app.k") == 3 && fs_globwalk::has_wildcard("src/*.k") && fs_globwalk::is_safe_path("src/a.k");
+    law(k, true, rc1 == 0 && rc2 == 0, ok_ex);
 }

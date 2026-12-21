@@ -2,6 +2,14 @@
 
 All notable changes to `k-fs-globwalk` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `is_safe_path`, `has_wildcard`, `path_depth`, and `match_include_exclude`.
+
+### Changed
+- Optimized `safe_rel_path` into a single linear pass.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

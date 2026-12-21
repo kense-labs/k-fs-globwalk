@@ -1,16 +1,25 @@
 namespace fs_globwalk_core;
 import std;
 
-inline fn _k_at(b: const u8[:], i: i64) -> u8 {
-    return if i >= 0 && i < b.len { b[i] } else { 0 };
-}
 inline fn safe_rel_path(path: const u8[:]) -> bool {
-    if path.len == 0 || path[0] == 47 || contains(path, 0) || contains(path, 92) {
-        return false;
+    let n = path.len;
+    if n == 0 || path[0] == 47 { return false; }
+    var seg_start: i64 = 0;
+    for i in n {
+        let c = path[i];
+        if c == 0 || c == 92 { return false; }
+        if c == 47 {
+            let slen = i - seg_start;
+            if slen == 0 { return false; }
+            if slen == 1 && path[seg_start] == 46 { return false; }
+            if slen == 2 && path[seg_start] == 46 && path[seg_start + 1] == 46 { return false; }
+            seg_start = i + 1;
+        }
     }
-    for part in split(path, 47) {
-        if part.len == 0 || part == "." || part == ".." { return false; }
-    }
+    let last_len = n - seg_start;
+    if last_len == 0 { return false; }
+    if last_len == 1 && path[seg_start] == 46 { return false; }
+    if last_len == 2 && path[seg_start] == 46 && path[seg_start + 1] == 46 { return false; }
     return true;
 }
 
@@ -18,11 +27,12 @@ recursive fn match_path_rec(p: const u8[:], pi: i64, s: const u8[:], si: i64) ->
     var p_idx = pi;
     var s_idx = si;
     while p_idx < p.len {
-        if _k_at(p[..], p_idx) == 42 {
-            if p_idx + 1 < p.len && _k_at(p[..], p_idx + 1) == 42 {
+        let pc = p[p_idx];
+        if pc == 42 {
+            if p_idx + 1 < p.len && p[p_idx + 1] == 42 {
                 // ** matches across '/'
                 p_idx += 2;
-                if p_idx < p.len && _k_at(p[..], p_idx) == 47 { p_idx += 1; }
+                if p_idx < p.len && p[p_idx] == 47 { p_idx += 1; }
                 var k = s_idx;
                 while k <= s.len {
                     if match_path_rec(p, p_idx, s, k) { return true; }
@@ -35,16 +45,16 @@ recursive fn match_path_rec(p: const u8[:], pi: i64, s: const u8[:], si: i64) ->
             var k = s_idx;
             while k <= s.len {
                 if match_path_rec(p, p_idx, s, k) { return true; }
-                if k < s.len && _k_at(s[..], k) == 47 { break; }
+                if k < s.len && s[k] == 47 { break; }
                 k += 1;
             }
             return false;
-        } else if _k_at(p[..], p_idx) == 63 {
-            if s_idx >= s.len || _k_at(s[..], s_idx) == 47 { return false; }
+        } else if pc == 63 {
+            if s_idx >= s.len || s[s_idx] == 47 { return false; }
             p_idx += 1;
             s_idx += 1;
         } else {
-            if s_idx >= s.len || _k_at(s[..], s_idx) != _k_at(p[..], p_idx) { return false; }
+            if s_idx >= s.len || s[s_idx] != pc { return false; }
             p_idx += 1;
             s_idx += 1;
         }
