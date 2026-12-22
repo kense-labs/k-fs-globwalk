@@ -2,7 +2,14 @@
   "scope": "路径感知目录模式匹配器，区分单段 * 与跨目录 ** 通配符，拒绝含 .. 越界遍历或空字节的不安全路径。",
   "domain": "枚举单段 *、跨段 **、精确路径与含 .. 越界路径样本，验证路径安全拒收与段隔离匹配语义。",
   "mutant": [
-    "if !fs_globwalk_core::safe_rel_path(candidate_path)",
-    "if candidate_path.len == 0"
-  ]
+    "    if pattern.len == 0 { return 1; }\n    if !fs_globwalk_core::safe_rel_path(candidate_path) {",
+    "    if pattern.len == 0 { return 1; }\n    if candidate_path.len == 0 {"
+  ],
+  "verifiedBounds": {
+    "full": 17,
+    "prefix": 16,
+    "previousFull": 16,
+    "previousSource": "39f9f5494c209624b1eb179d0a4a21f6695ded62",
+    "preservedRowsSha256": "d9553274b465a7f783f9b868658be8e07595f77020a9e2291f14c6f7c8e7869b"
+  }
 }
